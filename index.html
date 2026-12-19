@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTSJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){
+dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
+gtag('config', 'G-940H7X1TSJ');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+}
+
+.player-container{
+    position:relative;
+    width:100%;
+    height:100vh;
+    background:#000;
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+
+video:not(.ready){
+    pointer-events:none;
+}
+
+#playOverlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    background:transparent;
+    cursor:pointer;
+    z-index:5;
+}
+
+.play-button{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    background:rgba(30,30,30,0.75);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid rgba(255,255,255,0.85);
+    box-shadow:0 2px 12px rgba(0,0,0,0.4);
+}
+
+.play-button svg{
+    width:34px;
+    height:34px;
+    fill:#fff;
+    margin-left:5px;
+}
+
+#playLabel{
+    color:#fff;
+    font-size:12px;
+    margin-top:10px;
+    text-shadow:0 1px 4px #000;
+}
+
+#playOverlay.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player-container">
+
+<video
+id="player"
+playsinline
+controlsList="nodownload">
+
+<source src="" type="video/mp4">
+</video>
+
+<div id="playOverlay">
+
+    <div class="play-button">
+        <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+        </svg>
+    </div>
+
+    <div id="playLabel">Sponsor • klik untuk lanjut</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+   KONFIGURASI
+========================= */
+
+const JSON_URL = "videos.json";
+
+/* SMART LINK ADSTERRA */
+const DIRECT_LINK =
+"https://auctionr.org/4/ee48871020da027a4379c1a5ecf9f906";
+
+const video = document.getElementById("player");
+const overlay = document.getElementById("playOverlay");
+const playLabel = document.getElementById("playLabel");
+
+let adClicked = false;
+
+
+/* =========================
+   AMBIL ID VIDEO DINAMIS
+========================= */
+
+const hash = window.location.hash;
+
+const id = decodeURIComponent(
+    hash.replace(/^#\/?/, '')
+);
+
+
+/* =========================
+   LOAD VIDEOS.JSON
+========================= */
+
+fetch(JSON_URL)
+
+.then(res => {
+
+    if(!res.ok){
+        throw new Error("Gagal mengambil videos.json");
+    }
+
+    return res.json();
+
+})
+
+.then(data => {
+
+    const vids = data.videos;
+
+    const selected = id
+        ? vids.find(v => v.id === id)
+        : vids[0];
+
+    if(!selected){
+
+        document.body.innerHTML =
+        '<h1 style="color:white;text-align:center;margin-top:40px;">Video tidak ditemukan</h1>';
+
+        return;
+    }
+
+    video.src = selected.cdn;
+
+    video.load();
+
+    video.classList.add("ready");
+
+})
+
+.catch(error => {
+
+    console.error(error);
+
+    document.body.innerHTML =
+    '<h1 style="color:white;text-align:center;margin-top:40px;">Gagal memuat video</h1>';
+
+});
+
+
+/* =========================
+   SMART LINK & PLAY VIDEO
+========================= */
+
+overlay.addEventListener("click", function(){
+
+    if(!adClicked){
+
+        adClicked = true;
+
+        window.open(DIRECT_LINK, "_blank");
+
+        playLabel.textContent = "Putar Video";
+
+        return;
+    }
+
+    video.controls = true;
+
+    overlay.classList.add("hidden");
+
+    video.play().catch(error => {
+        console.error(error);
+        overlay.classList.remove("hidden");
+    });
+
+});
+
+
+/* =========================
+   SELESAI VIDEO
+========================= */
+
+video.addEventListener("ended", function(){
+
+    overlay.classList.remove("hidden");
+
+    playLabel.textContent = "Putar Ulang";
+
+});
+
+</script>
+
+</body>
+</html>
