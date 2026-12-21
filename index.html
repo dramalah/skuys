@@ -8,47 +8,76 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#000;font-family:Arial,sans-serif;display:flex;justify-content:center}
   .player{position:relative;width:100%;max-width:430px;height:100dvh;background:#000;overflow:hidden}
+  .player:fullscreen{max-width:none}
   .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
   .gelap{position:absolute;inset:0;background:rgba(0,0,0,.25);display:none}
   .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:none;border-radius:50%;background:#e50914;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.6);z-index:3;display:none}
-  .loading,.error{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;color:#fff;text-align:center;padding:24px;z-index:4}
+  .loading,.error{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;color:#fff;text-align:center;padding:24px;z-index:6}
   .spinner{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#e50914;animation:putar .8s linear infinite}
   @keyframes putar{to{transform:rotate(360deg)}}
   .error .ikon{font-size:52px}
   .error p{color:#aaa;font-size:14px;line-height:1.5}
-  .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:28px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));display:none;pointer-events:none;user-select:none}
-  .track{position:relative;height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:12px}
-  .track .isi{position:absolute;left:0;top:0;bottom:0;width:2%;background:#e50914;border-radius:4px}
-  .track .bulat{position:absolute;left:2%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#e50914}
+  .bar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:28px 16px 8px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));display:none;user-select:none}
+  .track{position:relative;height:20px;cursor:pointer}
+  .track .rel{position:absolute;left:0;right:0;top:8px;height:4px;background:rgba(255,255,255,.3);border-radius:4px}
+  .track .isi{position:absolute;left:0;top:8px;height:4px;width:0;background:#e50914;border-radius:4px}
+  .track .bulat{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#e50914}
   .row{display:flex;align-items:center;justify-content:space-between}
   .waktu{font-size:13px}
   .waktu b{font-weight:normal}
   .waktu span{color:#ccc}
-  .ikon-grup{display:flex;align-items:center;gap:20px}
-  .ikon-grup svg{width:23px;height:23px;fill:#fff;display:block}
-  .gear-wrap{position:relative}
-  .hd{position:absolute;top:-7px;right:-9px;background:#e50914;color:#fff;font-size:8px;font-weight:bold;padding:1px 3px;border-radius:3px}
+  .ikon-grup{display:flex;align-items:center;gap:6px}
+  .tombol{background:none;border:none;padding:8px;cursor:pointer;position:relative}
+  .tombol svg{width:23px;height:23px;fill:#fff;display:block}
+  .hd{position:absolute;top:1px;right:-1px;background:#e50914;color:#fff;font-size:8px;font-weight:bold;padding:1px 3px;border-radius:3px}
+  .popup{position:absolute;right:16px;bottom:76px;z-index:5;background:rgba(20,20,20,.95);border-radius:10px;color:#fff;display:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  .popup.vol{padding:14px 16px;align-items:center;gap:12px}
+  .popup.vol input{width:130px;accent-color:#e50914}
+  .popup.vol span{font-size:13px;min-width:38px;text-align:right}
+  .popup.gear{padding:8px 0;min-width:170px}
+  .popup.gear h4{font-size:13px;color:#aaa;padding:6px 16px 8px;font-weight:normal}
+  .popup.gear button{display:flex;justify-content:space-between;width:100%;background:none;border:none;color:#fff;font-size:14px;padding:10px 16px;cursor:pointer;text-align:left}
+  .popup.gear button:active{background:rgba(255,255,255,.12)}
+  .popup.gear .cek{color:#e50914;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="player">
+<div class="player" id="player">
   <img class="thumb" id="thumb" alt="">
   <div class="gelap" id="gelap"></div>
   <button class="play" id="playBtn">&#9654;</button>
+
+  <div class="popup vol" id="volPopup">
+    <input type="range" id="volSlider" min="0" max="100" value="80">
+    <span id="volAngka">80%</span>
+  </div>
+  <div class="popup gear" id="gearPopup">
+    <h4>Kualitas</h4>
+    <button data-q="1080p">1080p <span class="cek">&#10003;</span></button>
+    <button data-q="720p">720p <span class="cek"></span></button>
+    <button data-q="480p">480p <span class="cek"></span></button>
+    <button data-q="360p">360p <span class="cek"></span></button>
+  </div>
+
   <div class="bar" id="bar">
-    <div class="track"><div class="isi"></div><div class="bulat"></div></div>
+    <div class="track" id="track"><div class="rel"></div><div class="isi" id="isi"></div><div class="bulat" id="bulat"></div></div>
     <div class="row">
-      <div class="waktu"><b>0:00</b> <span>/ <span id="durasi">12:47</span></span></div>
+      <div class="waktu"><b id="sekarang">0:00</b> <span>/ <span id="durasi">12:47</span></span></div>
       <div class="ikon-grup">
-        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-        <div class="gear-wrap">
+        <button class="tombol" id="volBtn" aria-label="Volume">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        </button>
+        <button class="tombol" id="gearBtn" aria-label="Kualitas">
           <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-2-3.46-2.4 1a7.03 7.03 0 0 0-1.62-.94L14.78 3h-4l-.36 2.08a7.03 7.03 0 0 0-1.62.94l-2.4-1-2 3.46 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 2 3.46 2.4-1c.49.38 1.03.7 1.62.94l.36 2.08h4l.36-2.08c.59-.24 1.13-.56 1.62-.94l2.4 1 2-3.46-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
-          <span class="hd">HD</span>
-        </div>
-        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <span class="hd" id="hdBadge">HD</span>
+        </button>
+        <button class="tombol" id="fsBtn" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
       </div>
     </div>
   </div>
+
   <div class="loading" id="loading"><div class="spinner"></div><p>Memuat video...</p></div>
   <div class="error" id="errorBox">
     <div class="ikon">&#9888;&#65039;</div>
@@ -57,14 +86,16 @@
   </div>
 </div>
 <script>
-  let data = null;
+  let data = null, sudahMulai = false;
   const $ = id => document.getElementById(id);
   const hashId = decodeURIComponent(location.hash.replace('#/', ''));
 
   function terkunci(id) {
     try { return !!localStorage.getItem('sudahKlik_' + id); } catch (e) { return false; }
   }
+  function tutupPopup() { $('volPopup').style.display = $('gearPopup').style.display = 'none'; }
   function tampilError() {
+    tutupPopup();
     $('thumb').style.display = $('gelap').style.display =
     $('playBtn').style.display = $('bar').style.display =
     $('loading').style.display = 'none';
@@ -89,8 +120,11 @@
       });
   }
 
+  // TRIGGER CUMA DI PLAY, SEKALI
   $('playBtn').addEventListener('click', function () {
-    if (!data) return;
+    if (!data || sudahMulai) return;
+    sudahMulai = true;
+    tutupPopup();
     try { localStorage.setItem('sudahKlik_' + data.id, '1'); } catch (e) {}
     window.open(data.trigger || 'https://google.com', '_blank');
     $('thumb').style.display = $('gelap').style.display =
@@ -98,6 +132,55 @@
     $('loading').style.display = 'flex';
     setTimeout(tampilError, 5000);
   });
+
+  // Volume: popup slider, bisa digeser
+  $('volBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    const buka = $('volPopup').style.display !== 'flex';
+    tutupPopup();
+    if (buka) $('volPopup').style.display = 'flex';
+  });
+  $('volSlider').addEventListener('input', function () {
+    $('volAngka').textContent = this.value + '%';
+  });
+
+  // Gear: menu kualitas, bisa dipilih
+  $('gearBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    const buka = $('gearPopup').style.display !== 'block';
+    tutupPopup();
+    if (buka) $('gearPopup').style.display = 'block';
+  });
+  document.querySelectorAll('#gearPopup button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#gearPopup .cek').forEach(c => c.innerHTML = '');
+      btn.querySelector('.cek').innerHTML = '&#10003;';
+      $('hdBadge').style.display = (btn.dataset.q === '1080p' || btn.dataset.q === '720p') ? 'block' : 'none';
+      tutupPopup();
+    });
+  });
+
+  // Fullscreen beneran
+  $('fsBtn').addEventListener('click', function () {
+    tutupPopup();
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if ($('player').requestFullscreen) $('player').requestFullscreen().catch(function(){});
+  });
+
+  // Bar durasi bisa diklik, waktu ikut geser
+  $('track').addEventListener('click', function (e) {
+    const r = this.getBoundingClientRect();
+    const rasio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    $('isi').style.width = (rasio * 100) + '%';
+    $('bulat').style.left = (rasio * 100) + '%';
+    const bagian = ($('durasi').textContent || '12:47').split(':').map(Number);
+    const total = bagian.reduce((a, b) => a * 60 + b, 0);
+    const detik = Math.floor(total * rasio);
+    $('sekarang').textContent = Math.floor(detik / 60) + ':' + String(detik % 60).padStart(2, '0');
+  });
+
+  // klik foto nutup popup aja, nggak trigger
+  $('gelap').addEventListener('click', tutupPopup);
 </script>
 </body>
 </html>
