@@ -3,31 +3,26 @@
     {
       "id": "video1.mp4",
       "foto": "https://picsum.photos/seed/1/720/1280",
-      "trigger": "https://google.com",
       "durasi": "08:32"
     },
     {
       "id": "video2.mp4",
       "foto": "https://picsum.photos/seed/2/720/1280",
-      "trigger": "https://google.com",
       "durasi": "12:47"
     },
     {
       "id": "video3.mp4",
       "foto": "https://picsum.photos/seed/3/720/1280",
-      "trigger": "https://google.com",
       "durasi": "05:19"
     },
     {
       "id": "video4.mp4",
       "foto": "https://picsum.photos/seed/4/720/1280",
-      "trigger": "https://google.com",
       "durasi": "15:03"
     },
     {
       "id": "video5.mp4",
       "foto": "https://picsum.photos/seed/5/720/1280",
-      "trigger": "https://google.com",
       "durasi": "09:58"
     }
   ]
