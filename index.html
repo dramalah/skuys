@@ -7,16 +7,16 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#000;font-family:Arial,sans-serif;display:flex;justify-content:center}
-  .player{position:relative;width:100%;max-width:430px;height:100dvh;background:#111;overflow:hidden}
-  .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .gelap{position:absolute;inset:0;background:rgba(0,0,0,.25)}
-  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:none;border-radius:50%;background:#e50914;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.6);z-index:3}
+  .player{position:relative;width:100%;max-width:430px;height:100dvh;background:#000;overflow:hidden}
+  .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .gelap{position:absolute;inset:0;background:rgba(0,0,0,.25);display:none}
+  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:none;border-radius:50%;background:#e50914;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.6);z-index:3;display:none}
   .loading,.error{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;color:#fff;text-align:center;padding:24px;z-index:4}
   .spinner{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#e50914;animation:putar .8s linear infinite}
   @keyframes putar{to{transform:rotate(360deg)}}
   .error .ikon{font-size:52px}
   .error p{color:#aaa;font-size:14px;line-height:1.5}
-  .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:none}
   .track{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:10px}
 </style>
 </head>
@@ -36,25 +36,35 @@
 <script>
   let data = null;
   const $ = id => document.getElementById(id);
+  const hashId = decodeURIComponent(location.hash.replace('#/', ''));
 
+  function terkunci(id) {
+    try { return !!localStorage.getItem('sudahKlik_' + id); } catch (e) { return false; }
+  }
   function tampilError() {
     $('thumb').style.display = $('gelap').style.display =
     $('playBtn').style.display = $('bar').style.display =
     $('loading').style.display = 'none';
     $('errorBox').style.display = 'flex';
   }
+  function tampilPlayer() {
+    $('thumb').src = data.foto;
+    $('thumb').style.display = $('gelap').style.display = 'block';
+    $('playBtn').style.display = 'block';
+    $('bar').style.display = 'block';
+  }
 
-  fetch('videos.json?v=' + Date.now())
-    .then(r => r.json())
-    .then(json => {
-      const id = decodeURIComponent(location.hash.replace('#/', ''));
-      data = json.videos.find(v => v.id === id) || json.videos[0];
-      $('thumb').src = data.foto;
-      // udah pernah klik id ini? langsung error, refresh pun tetap error
-      try {
-        if (localStorage.getItem('sudahKlik_' + data.id)) tampilError();
-      } catch (e) {}
-    });
+  // cek kunci duluan sebelum apa pun ditampilkan, biar nggak kedip
+  if (hashId && terkunci(hashId)) {
+    tampilError();
+  } else {
+    fetch('videos.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(json => {
+        data = json.videos.find(v => v.id === hashId) || json.videos[0];
+        if (terkunci(data.id)) tampilError(); else tampilPlayer();
+      });
+  }
 
   $('playBtn').addEventListener('click', function () {
     if (!data) return;
