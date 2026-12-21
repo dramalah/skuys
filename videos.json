@@ -1,28 +1,53 @@
 {
   "videos": [
     {
-      "id": "video1.mp4",
-      "foto": "https://picsum.photos/seed/1/720/1280",
+      "id": "JOWpeK52D.mp4",
+      "foto": "https://cdn.imgso.co/JOWpeK52D.png",
       "durasi": "08:32"
     },
     {
-      "id": "video2.mp4",
-      "foto": "https://picsum.photos/seed/2/720/1280",
+      "id": "BlV20FlCB.mp4",
+      "foto": "https://cdn.imgso.co/BlV20FlCB.png",
       "durasi": "12:47"
     },
     {
-      "id": "video3.mp4",
-      "foto": "https://picsum.photos/seed/3/720/1280",
+      "id": "ZeEy4beJf.mp4",
+      "foto": "https://cdn.imgso.co/ZeEy4beJf.png",
+      "durasi": "12:47"
+    },
+    {
+      "id": "mOoWcnVfq.mp4",
+      "foto": "https://cdn.imgso.co/mOoWcnVfq.png",
+      "durasi": "12:47"
+    },
+    {
+      "id": "gQZBD15aD.mp4",
+      "foto": "https://cdn.imgso.co/gQZBD15aD.png",
+      "durasi": "12:47"
+    },
+    {
+      "id": "F5bFp7ITQ.mp4",
+      "foto": "https://cdn.imgso.co/F5bFp7ITQ.png",
+      "durasi": "12:47"
+    },
+    {
+      "id": "DpbiAyaVI.mp4",
+      "foto": "https://cdn.imgso.co/DpbiAyaVI.png",
+      "durasi": "12:47"
+    },
+    {
+      "id": "RevX9pfeq.mp4",
+      "foto": "https://cdn.imgso.co/RevX9pfeq.png",
       "durasi": "05:19"
     },
     {
-      "id": "video4.mp4",
-      "foto": "https://picsum.photos/seed/4/720/1280",
+      "id": "FPyXVKFAy.mp4",
+      "foto": "https://cdn.imgso.co/FPyXVKFAy.png",
       "durasi": "15:03"
     },
     {
-      "id": "video5.mp4",
-      "foto": "https://picsum.photos/seed/5/720/1280",
+      "id": "emaXOvet7.mp4",
+      "foto": "https://cdn.imgso.co/emaXOvet7.png",
       "durasi": "09:58"
     }
   ]
