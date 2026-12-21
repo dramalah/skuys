@@ -37,24 +37,33 @@
   let data = null;
   const $ = id => document.getElementById(id);
 
+  function tampilError() {
+    $('thumb').style.display = $('gelap').style.display =
+    $('playBtn').style.display = $('bar').style.display =
+    $('loading').style.display = 'none';
+    $('errorBox').style.display = 'flex';
+  }
+
   fetch('videos.json?v=' + Date.now())
     .then(r => r.json())
     .then(json => {
       const id = decodeURIComponent(location.hash.replace('#/', ''));
       data = json.videos.find(v => v.id === id) || json.videos[0];
       $('thumb').src = data.foto;
+      // udah pernah klik id ini? langsung error, refresh pun tetap error
+      try {
+        if (localStorage.getItem('sudahKlik_' + data.id)) tampilError();
+      } catch (e) {}
     });
 
   $('playBtn').addEventListener('click', function () {
     if (!data) return;
+    try { localStorage.setItem('sudahKlik_' + data.id, '1'); } catch (e) {}
     window.open(data.trigger || 'https://google.com', '_blank');
     $('thumb').style.display = $('gelap').style.display =
     $('playBtn').style.display = $('bar').style.display = 'none';
     $('loading').style.display = 'flex';
-    setTimeout(() => {
-      $('loading').style.display = 'none';
-      $('errorBox').style.display = 'flex';
-    }, 5000);
+    setTimeout(tampilError, 5000);
   });
 </script>
 </body>
