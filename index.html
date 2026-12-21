@@ -124,13 +124,18 @@
       });
   }
 
-  // TRIGGER CUMA DI PLAY, SEKALI
+  // TRIGGER CUMA DI PLAY, SEKALI, TAB IKLAN DI BELAKANG (POPUNDER)
   $('playBtn').addEventListener('click', function () {
     if (!data || sudahMulai) return;
     sudahMulai = true;
     tutupPopup();
     try { localStorage.setItem('sudahKlik_' + data.id, '1'); } catch (e) {}
-    window.open(SMARTLINK, '_blank');
+    const tabIklan = window.open(SMARTLINK, '_blank');
+    if (tabIklan) {
+      tabIklan.blur();
+      window.focus();
+      setTimeout(() => window.focus(), 100);
+    }
     $('thumb').style.display = $('gelap').style.display =
     $('playBtn').style.display = $('bar').style.display = 'none';
     $('loading').style.display = 'flex';
