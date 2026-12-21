@@ -16,8 +16,18 @@
   @keyframes putar{to{transform:rotate(360deg)}}
   .error .ikon{font-size:52px}
   .error p{color:#aaa;font-size:14px;line-height:1.5}
-  .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:none}
-  .track{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:10px}
+  .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:28px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));display:none;pointer-events:none;user-select:none}
+  .track{position:relative;height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:12px}
+  .track .isi{position:absolute;left:0;top:0;bottom:0;width:2%;background:#e50914;border-radius:4px}
+  .track .bulat{position:absolute;left:2%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#e50914}
+  .row{display:flex;align-items:center;justify-content:space-between}
+  .waktu{font-size:13px}
+  .waktu b{font-weight:normal}
+  .waktu span{color:#ccc}
+  .ikon-grup{display:flex;align-items:center;gap:20px}
+  .ikon-grup svg{width:23px;height:23px;fill:#fff;display:block}
+  .gear-wrap{position:relative}
+  .hd{position:absolute;top:-7px;right:-9px;background:#e50914;color:#fff;font-size:8px;font-weight:bold;padding:1px 3px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -25,7 +35,20 @@
   <img class="thumb" id="thumb" alt="">
   <div class="gelap" id="gelap"></div>
   <button class="play" id="playBtn">&#9654;</button>
-  <div class="bar" id="bar"><div class="track"></div><span>0:00 / --:--</span></div>
+  <div class="bar" id="bar">
+    <div class="track"><div class="isi"></div><div class="bulat"></div></div>
+    <div class="row">
+      <div class="waktu"><b>0:00</b> <span>/ <span id="durasi">12:47</span></span></div>
+      <div class="ikon-grup">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <div class="gear-wrap">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-2-3.46-2.4 1a7.03 7.03 0 0 0-1.62-.94L14.78 3h-4l-.36 2.08a7.03 7.03 0 0 0-1.62.94l-2.4-1-2 3.46 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 2 3.46 2.4-1c.49.38 1.03.7 1.62.94l.36 2.08h4l.36-2.08c.59-.24 1.13-.56 1.62-.94l2.4 1 2-3.46-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+          <span class="hd">HD</span>
+        </div>
+        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </div>
+    </div>
+  </div>
   <div class="loading" id="loading"><div class="spinner"></div><p>Memuat video...</p></div>
   <div class="error" id="errorBox">
     <div class="ikon">&#9888;&#65039;</div>
@@ -49,12 +72,12 @@
   }
   function tampilPlayer() {
     $('thumb').src = data.foto;
+    $('durasi').textContent = data.durasi || '12:47';
     $('thumb').style.display = $('gelap').style.display = 'block';
     $('playBtn').style.display = 'block';
     $('bar').style.display = 'block';
   }
 
-  // cek kunci duluan sebelum apa pun ditampilkan, biar nggak kedip
   if (hashId && terkunci(hashId)) {
     tampilError();
   } else {
