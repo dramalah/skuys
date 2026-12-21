@@ -6,9 +6,9 @@
 <title>Video Player</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;font-family:Arial,sans-serif;display:flex;justify-content:center}
-  .player{position:relative;width:100%;max-width:430px;height:100dvh;background:#000;overflow:hidden}
-  .player:fullscreen{max-width:none}
+  body{background:#000;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100dvh}
+  .player{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;background:#000;overflow:hidden}
+  .player:fullscreen{width:min(100vw,calc(100dvh * 9 / 16));height:auto}
   .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
   .gelap{position:absolute;inset:0;background:rgba(0,0,0,.25);display:none}
   .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:none;border-radius:50%;background:#e50914;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.6);z-index:3;display:none}
@@ -124,7 +124,7 @@
       });
   }
 
-  // TRIGGER CUMA DI PLAY, SEKALI, TAB IKLAN DI BELAKANG (POPUNDER)
+  // TRIGGER CUMA DI PLAY, SEKALI
   $('playBtn').addEventListener('click', function () {
     if (!data || sudahMulai) return;
     sudahMulai = true;
