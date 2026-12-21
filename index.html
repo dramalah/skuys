@@ -16,7 +16,6 @@
   @keyframes putar{to{transform:rotate(360deg)}}
   .error .ikon{font-size:52px}
   .error p{color:#aaa;font-size:14px;line-height:1.5}
-  .retry{margin-top:6px;padding:12px 28px;border:none;border-radius:8px;background:#e50914;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
   .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
   .track{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:10px}
 </style>
@@ -31,8 +30,7 @@
   <div class="error" id="errorBox">
     <div class="ikon">&#9888;&#65039;</div>
     <h2>Error: Video gagal dimuat</h2>
-    <p>Terjadi kesalahan saat memuat video.<br>Periksa koneksi internet kamu lalu coba lagi.</p>
-    <button class="retry" id="retryBtn">Coba Lagi</button>
+    <p>Terjadi kesalahan saat memuat video.<br>Periksa koneksi internet kamu.</p>
   </div>
 </div>
 <script>
@@ -57,12 +55,6 @@
       $('loading').style.display = 'none';
       $('errorBox').style.display = 'flex';
     }, 5000);
-  });
-
-  $('retryBtn').addEventListener('click', function () {
-    $('errorBox').style.display = 'none';
-    $('thumb').style.display = $('gelap').style.display =
-    $('playBtn').style.display = $('bar').style.display = 'block';
   });
 </script>
 </body>
